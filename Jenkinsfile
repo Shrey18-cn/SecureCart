@@ -17,7 +17,8 @@ pipeline {
                 bat 'whoami'
                 bat 'git --version'
                 bat 'java -version'
-                bat 'mvn -version'
+
+                bat '"C:\\Users\\Shreya C N\\Downloads\\apache-maven-3.10.3-bin\\apache-maven-3.10.3\\bin\\mvn.cmd" -version'
 
                 bat '"C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
             }
@@ -27,7 +28,7 @@ pipeline {
             steps {
                 echo 'Building SecureCart and running JUnit tests...'
 
-                bat 'mvn clean test package'
+                bat '"C:\\Users\\Shreya C N\\Downloads\\apache-maven-3.10.3-bin\\apache-maven-3.10.3\\bin\\mvn.cmd" clean test package'
             }
         }
     }
@@ -38,7 +39,7 @@ pipeline {
         }
 
         failure {
-            echo 'FAILURE: Check the stage that failed in Console Output.'
+            echo 'FAILURE: Check the Console Output for details.'
         }
     }
 }
