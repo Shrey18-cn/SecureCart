@@ -2,12 +2,8 @@
 pipeline {
     agent any
 
-    environment {
-        MAVEN_HOME = 'C:\\Users\\Shreya C N\\Downloads\\apache-maven-3.10.3-bin\\apache-maven-3.10.3'
-        PATH = "${MAVEN_HOME}\\bin;${PATH}"
-    }
-
     stages {
+
         stage('Checkout') {
             steps {
                 echo 'Source code checked out successfully'
@@ -16,17 +12,21 @@ pipeline {
 
         stage('Environment Check') {
             steps {
+                echo 'Checking Jenkins environment...'
+
                 bat 'whoami'
                 bat 'git --version'
                 bat 'java -version'
                 bat 'mvn -version'
-                bat 'docker --version'
-                bat 'kubectl version --client'
+
+                bat '"C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" --version'
             }
         }
 
         stage('Build and Test') {
             steps {
+                echo 'Building SecureCart and running JUnit tests...'
+
                 bat 'mvn clean test package'
             }
         }
@@ -34,10 +34,11 @@ pipeline {
 
     post {
         success {
-            echo 'SecureCart pipeline completed successfully!'
+            echo 'SUCCESS: SecureCart build and tests completed!'
         }
+
         failure {
-            echo 'SecureCart pipeline failed. Check the console output.'
+            echo 'FAILURE: Check the stage that failed in Console Output.'
         }
     }
 }
