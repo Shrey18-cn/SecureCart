@@ -1,0 +1,36 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: securecart-deployment
+  namespace: securecart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: securecart
+  template:
+    metadata:
+      labels:
+        app: securecart
+    spec:
+      containers:
+        - name: securecart
+          image: shreyacn05/securecart:1.0
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: securecart-credentials
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            allowPrivilegeEscalation: false
