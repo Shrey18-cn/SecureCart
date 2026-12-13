@@ -2,10 +2,14 @@
 pipeline {
     agent any
 
+    environment {
+        MAVEN_HOME = 'C:\\Users\\Shreya C N\\Downloads\\apache-maven-3.10.3-bin\\apache-maven-3.10.3'
+        PATH = "${MAVEN_HOME}\\bin;${PATH}"
+    }
+
     stages {
         stage('Checkout') {
             steps {
-                checkout scm
                 echo 'Source code checked out successfully'
             }
         }
