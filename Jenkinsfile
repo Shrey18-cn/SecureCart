@@ -38,6 +38,17 @@ stage('Docker Connectivity Check') {
         bat '"C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
     }
 }
+
+stage('Docker Build') {
+    steps {
+        echo 'Building SecureCart Docker image...'
+
+        bat '"C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t securecart:ci .'
+
+        echo 'Docker image built successfully!'
+    }
+}
+
     }
 
     post {
