@@ -49,6 +49,22 @@ stage('Docker Build') {
     }
 }
 
+stage('Trivy Security Scan') {
+    steps {
+        echo 'Scanning SecureCart image for HIGH and CRITICAL vulnerabilities...'
+
+        bat '''
+        "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" pull aquasec/trivy:latest
+
+        "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" save securecart:ci -o securecart-ci.tar
+
+        "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%WORKSPACE%:/work" aquasec/trivy:latest image --input /work/securecart-ci.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
+        '''
+
+        echo 'Trivy scan completed successfully!'
+    }
+}
+
     }
 
     post {
@@ -59,5 +75,8 @@ stage('Docker Build') {
         failure {
             echo 'FAILURE: Check the Console Output for details.'
         }
+   always {
+       bat 'if exist securecart-ci.tar del /q securecart-ci.tar'
+         }
     }
 }
