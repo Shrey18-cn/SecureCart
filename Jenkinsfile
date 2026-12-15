@@ -31,6 +31,13 @@ pipeline {
                 bat '"C:\\Users\\Shreya C N\\Downloads\\apache-maven-3.10.3-bin\\apache-maven-3.10.3\\bin\\mvn.cmd" clean test package'
             }
         }
+stage('Docker Connectivity Check') {
+    steps {
+        echo 'Checking Docker Engine connectivity from Jenkins...'
+        bat '"C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" context show'
+        bat '"C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" info'
+    }
+}
     }
 
     post {
