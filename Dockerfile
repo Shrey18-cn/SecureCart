@@ -6,7 +6,7 @@ COPY src ./src
 
 RUN mvn clean package -DskipTests
 
-FROM tomcat:10.1-jdk21-temurin
+FROM tomcat:10.1-jdk21-temurin-noble
 
 RUN chown -R 1001:0 /usr/local/tomcat \
     && chmod -R g+rX /usr/local/tomcat
