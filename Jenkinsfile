@@ -58,7 +58,7 @@ stage('Trivy Security Scan') {
 
         "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" save securecart:ci -o securecart-ci.tar
 
-        "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%WORKSPACE%:/work" aquasec/trivy:latest image --input /work/securecart-ci.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
+        "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v "%WORKSPACE%:/work" aquasec/trivy:latest --timeout 15m image --input /work/securecart-ci.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
         '''
 
         echo 'Trivy scan completed successfully!'
