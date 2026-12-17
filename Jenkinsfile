@@ -51,7 +51,7 @@ pipeline {
 
                 "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" save securecart:ci -o securecart-ci.tar
 
-                "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v trivy-cache:/root/.cache/ -v "%WORKSPACE%:/work" aquasec/trivy:latest --cache-dir /root/.cache/trivy --timeout 10m image --input /work/securecart-ci.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
+                "C:\\Users\\Shreya C N\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" run --rm -v trivy-cache:/root/.cache/ -v "%WORKSPACE%:/work" aquasec/trivy:latest --cache-dir /root/.cache/trivy --timeout 20m image --input /work/securecart-ci.tar --scanners vuln --severity HIGH,CRITICAL --exit-code 1
                 '''
 
                 echo 'Trivy scan passed!'
